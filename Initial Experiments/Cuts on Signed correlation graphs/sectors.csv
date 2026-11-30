@@ -1,0 +1,118 @@
+Ticker,Sector
+AAPL,Technology
+ACN,Technology
+ADBE,Technology
+ADI,Technology
+AMAT,Technology
+AMD,Technology
+ANET,Technology
+AVGO,Technology
+AXP,Financial Services
+BAC,Financial Services
+BLK,Financial Services
+C,Financial Services
+CBOE,Financial Services
+CDNS,Technology
+CME,Financial Services
+COF,Financial Services
+CRM,Technology
+CSCO,Technology
+GS,Financial Services
+IBM,Technology
+ICE,Financial Services
+INTU,Technology
+JPM,Financial Services
+KLAC,Technology
+LRCX,Technology
+MA,Financial Services
+MCO,Financial Services
+MS,Financial Services
+MSCI,Financial Services
+MSFT,Technology
+MSI,Technology
+MU,Technology
+NOW,Technology
+NTRS,Financial Services
+NVDA,Technology
+ORCL,Technology
+PANW,Technology
+PNC,Financial Services
+QCOM,Technology
+SCHW,Financial Services
+SNPS,Technology
+SPGI,Financial Services
+STT,Financial Services
+TFC,Financial Services
+TXN,Technology
+USB,Financial Services
+V,Financial Services
+WFC,Financial Services
+ABBV,Healthcare
+ABT,Healthcare
+ADP,Technology
+AMGN,Healthcare
+AMT,Real Estate
+AMZN,Consumer Cyclical
+BA,Industrials
+BKNG,Consumer Cyclical
+BMY,Healthcare
+BRK-B,Financial Services
+CAT,Industrials
+CB,Financial Services
+CI,Healthcare
+CL,Consumer Defensive
+COP,Energy
+COST,Consumer Defensive
+CVX,Energy
+DE,Industrials
+DHR,Healthcare
+DIS,Communication Services
+DUK,Utilities
+ELV,Healthcare
+EOG,Energy
+FDX,Industrials
+GE,Industrials
+GILD,Healthcare
+GOOGL,Communication Services
+HD,Consumer Cyclical
+HON,Industrials
+ISRG,Healthcare
+ITW,Industrials
+JNJ,Healthcare
+KO,Consumer Defensive
+LIN,Basic Materials
+LLY,Healthcare
+LMT,Industrials
+LOW,Consumer Cyclical
+MCD,Consumer Cyclical
+MDLZ,Consumer Defensive
+MDT,Healthcare
+META,Communication Services
+MMM,Industrials
+MO,Consumer Defensive
+MRK,Healthcare
+NEE,Utilities
+NFLX,Communication Services
+NKE,Consumer Cyclical
+PEP,Consumer Defensive
+PFE,Healthcare
+PG,Consumer Defensive
+PGR,Financial Services
+PLD,Real Estate
+PM,Consumer Defensive
+RTX,Industrials
+SBUX,Consumer Cyclical
+SO,Utilities
+SYK,Healthcare
+T,Communication Services
+TGT,Consumer Defensive
+TJX,Consumer Cyclical
+TMO,Healthcare
+TSLA,Consumer Cyclical
+UNH,Healthcare
+UNP,Industrials
+UPS,Industrials
+VRTX,Healthcare
+VZ,Communication Services
+WMT,Consumer Defensive
+XOM,Energy
