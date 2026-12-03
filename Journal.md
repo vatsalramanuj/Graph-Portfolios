@@ -32,3 +32,8 @@ remarks
 	1. $\displaystyle\min_{\{x_1,\ldots,x_k\}\in I} \left(\sum_{c=1}^{k} \frac{x_c^T(D^+-A)x_c} {x_c^T\overline{D}x_c} \right)$
 	2. $D^+_{ii} = \Sigma{A_{ij}^{+}}$
 5. SPONGE claims to be better than this method
+
+
+Date: 3 Dec 2026
+1. Dimensionality reduction appears everywhere
+2. Research Markowitz asset allocation
