@@ -6,7 +6,7 @@ Pipeline
   2. Residual correlation matrix C (zero diagonal) = signed weighted graph.
   3. Two partitions that gave the best results:
        a) free-k : weighted correlation clustering (k emerges from the data)
-       b) k=3    : signed spectral clustering, then greedy refinement on the
+       b) k=4    : signed spectral clustering, then greedy refinement on the
                    true objective (positive weight across + negative weight within)
   4. Edge statistics and sector validation (ARI / NMI / enrichment).
 """
@@ -237,10 +237,46 @@ def refine_labels(f, labels, min_size=3, max_sweeps=20, seed=0):
     return labels
 
 
-def refined_kway(C, k=3, min_cluster_size=3, n_init=80, seed=42):
+def refined_kway(C, k=4, min_cluster_size=3, n_init=80, seed=42):
     f = make_objective(C, alpha=1.0, normalized=False)
     lab0 = spectral_kway(C, k, min_cluster_size, n_init, seed)
     return refine_labels(f, lab0, min_size=min_cluster_size), lab0
+
+
+def balance_summary(A, labels, tol=1e-12):
+    """
+    Counts and weights of satisfied / frustrated edges, the best trivial partition
+    (one cluster or all singletons), and balance ratios.
+      satisfied  = positive within a cluster, negative across clusters
+      frustrated = negative within, positive across
+    Returns (table: DataFrame, ratios: dict).
+    """
+    A = np.asarray(A, dtype=float)
+    labels = np.asarray(labels)
+    iu, ju = np.triu_indices(len(A), 1)
+    w = A[iu, ju]
+    keep = np.abs(w) > tol
+    w = w[keep]
+    a = np.abs(w)
+    same = (labels[iu] == labels[ju])[keep]
+    frus = ((w > 0) & ~same) | ((w < 0) & same)
+
+    n_tot, W_tot = len(w), float(a.sum())
+    n_f, W_f = int(frus.sum()), float(a[frus].sum())
+    n_triv = int(min((w > 0).sum(), (w < 0).sum()))
+    W_triv = float(min(w[w > 0].sum(), -w[w < 0].sum()))
+
+    table = pd.DataFrame(
+        {"count": [n_tot, n_tot - n_f, n_f, n_triv],
+         "weight": [W_tot, W_tot - W_f, W_f, W_triv]},
+        index=["total edges", "satisfied", "frustrated", "best trivial (frustrated)"])
+    ratios = {
+        "satisfied share, count": (n_tot - n_f) / n_tot,
+        "satisfied share, weight": (W_tot - W_f) / W_tot,
+        "frustrated / trivial, count": n_f / n_triv,
+        "frustrated / trivial, weight": W_f / W_triv,
+    }
+    return table, ratios
 
 
 # ----------------------------------------------------------------------------
@@ -332,13 +368,13 @@ def main():
     f = make_objective(C, alpha=1.0, normalized=False)
 
     lab_free = free_k_labels(C, alpha=1.0)
-    lab_ref, lab_spec = refined_kway(C, k=3)
+    lab_ref, lab_spec = refined_kway(C, k=4)
 
-    print(f"frustrated weight  spectral k=3: {f(lab_spec):.2f}   "
-          f"refined k=3: {f(lab_ref):.2f}   free-k: {f(lab_free):.2f}")
+    print(f"frustrated weight  spectral k=4: {f(lab_spec):.2f}   "
+          f"refined k=4: {f(lab_ref):.2f}   free-k: {f(lab_free):.2f}")
     print("ARI refined vs free-k:", round(adjusted_rand_score(lab_ref, lab_free), 3))
 
-    for name, lab in [("free-k a=1", lab_free), ("refined k=3", lab_ref)]:
+    for name, lab in [("free-k a=1", lab_free), ("refined k=4", lab_ref)]:
         print(f"\n--- {name} ---")
         edge_stats(C, lab)
         sector_report(lab, sec, name)

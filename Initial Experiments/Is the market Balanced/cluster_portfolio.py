@@ -55,13 +55,14 @@ def sleeve_weights(train, labels):
     return pd.DataFrame(X, index=train.columns, columns=cols)
 
 
-def stress_stats(S, mkt, q=0.10, lam=0.5):
+def stress_stats(S, mkt, q=0.10, lam=0.5, kappa=0.0):
     """
     S   : T x K sleeve returns, mkt : T market returns.
     Returns (Sigma, beta_down), both annualised-ready.
       Sigma     = lam * E[s s' | market in worst q] + (1-lam) * Cov(s)
                   (uses the SECOND moment on down days, so the mean loss counts)
-      beta_down = Cov(s, m | down) / Var(m | down)
+      beta_down = Cov(s, m | down) / Var(m | down), then shrunk by kappa toward the
+                  full-sample beta: (1-kappa)*beta_down + kappa*beta_full
     """
     down = (mkt <= mkt.quantile(q)).to_numpy()
     Sd, md = S.to_numpy()[down], mkt.to_numpy()[down]
@@ -70,6 +71,10 @@ def stress_stats(S, mkt, q=0.10, lam=0.5):
     Sigma = lam * m2 + (1 - lam) * cov
     md_c = md - md.mean()
     beta = ((Sd - Sd.mean(0)).T @ md_c) / (md_c @ md_c)
+    if kappa > 0:                                   # shrink toward the full-sample beta
+        mc = mkt.to_numpy() - mkt.mean()
+        Sc = S.to_numpy() - S.to_numpy().mean(0)
+        beta = (1 - kappa) * beta + kappa * (Sc.T @ mc) / (mc @ mc)
     return Sigma, beta
 
 
@@ -142,6 +147,7 @@ def walk_forward(
     cap=1.5,
     cost_bps=5.0,          # one-way, on traded notional
     borrow_bps=50.0,       # annual, on short notional
+    beta_shrink=0.0,       # kappa: shrink downside beta toward full-sample beta
 ):
     """
     Daily-rebalanced-to-constant-weights approximation within each holding period.
@@ -158,7 +164,7 @@ def walk_forward(
         X = sleeve_weights(train, labels)
         S = train @ X
         mkt = train.mean(axis=1)
-        Sigma, beta = stress_stats(S, mkt, q, lam)
+        Sigma, beta = stress_stats(S, mkt, q, lam, beta_shrink)
         u, ok = allocate(Sigma, beta, net, beta_target, gross, cap)
 
         w = X @ u
